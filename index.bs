@@ -390,7 +390,7 @@ Per [[RFC6265BIS-14#name-storage-model|Cookies § Storage Model]], a [=cookie=] 
 
 <div algorithm>
 
-To <dfn local-lt=normalize>normalize a cookie name or value</dfn> given a [=/string=] |input|:
+To <dfn local-lt=normalize>normalize a cookie name or value</dfn> given |input| (a [=/string=]):
 remove all U+0009 TAB and U+0020 SPACE that are at the start or end of |input|.
 
 </div>
@@ -989,7 +989,7 @@ The <dfn attribute for=ServiceWorkerGlobalScope>cookieStore</dfn> getter steps a
 
 
 <div algorithm>
-To <dfn>date serialize</dfn> a {{DOMHighResTimeStamp}} |millis|,
+To <dfn>date serialize</dfn> |millis| (a {{DOMHighResTimeStamp}}),
 let |dateTime| be the date and time |millis| milliseconds after 00:00:00 UTC, 1 January 1970
 (assuming that there are exactly 86,400,000 milliseconds per day),
 and return a [=byte sequence=] corresponding to the closest `cookie-date` representation of |dateTime| according to [[RFC6265BIS-14#name-dates|Cookies § Dates]].
@@ -1002,7 +1002,7 @@ and return a [=byte sequence=] corresponding to the closest `cookie-date` repres
 
 <div algorithm>
 
-To <dfn>query cookies</dfn> given a [=/URL=] |url| and [=/scalar value string=]-or-null |name|:
+To <dfn>query cookies</dfn> given |url| (a [=/URL=]) and |name| (a [=/scalar value string=] or null):
 
 1. Perform the steps defined in [[RFC6265BIS-14#name-retrieval-model|Cookies § Retrieval Model]] to compute the "cookie-string from a given cookie store"
     with |url| as <var ignore>request-uri</var>.
@@ -1026,7 +1026,7 @@ To <dfn>query cookies</dfn> given a [=/URL=] |url| and [=/scalar value string=]-
 
 <div algorithm>
 
-To <dfn>create a {{CookieListItem}}</dfn> from a [=/cookie=] |cookie|:
+To <dfn>create a {{CookieListItem}}</dfn> from |cookie| (a [=/cookie=]):
 
 1. Let |name| be the result of running [=UTF-8 decode without BOM=] on |cookie|'s [=cookie/name=].
 1. Let |value| be the result of running [=UTF-8 decode without BOM=] on |cookie|'s [=cookie/value=].
@@ -1042,15 +1042,15 @@ Note: One implementation is known to expose information beyond _name_ and _value
 
 <div algorithm>
 
-To <dfn>set a cookie</dfn> given a [=/URL=] |url|,
-[=/scalar value string=] |name|,
-[=/scalar value string=] |value|,
-{{DOMHighResTimeStamp}}-or-null |expires|,
-[=/scalar value string=]-or-null |domain|,
-[=/scalar value string=] |path|,
-[=/string=] |sameSite|,
-[=/boolean=] |partitioned|, and
-[=/64-bit signed integer=]-or-null |maxAge|:
+To <dfn>set a cookie</dfn> given |url| (a [=/URL=]),
+|name| (a [=/scalar value string=]),
+|value| (a [=/scalar value string=]),
+|expires| (a {{DOMHighResTimeStamp}} or null),
+|domain| (a [=/scalar value string=] or null),
+|path| (a [=/scalar value string=]),
+|sameSite| (a [=/string=]),
+|partitioned| (a [=/boolean=]), and
+|maxAge| (a [=/64-bit signed integer=] or null):
 
 1. [=Normalize=] |name|.
 1. [=Normalize=] |value|.
@@ -1121,11 +1121,11 @@ To <dfn>set a cookie</dfn> given a [=/URL=] |url|,
 <div algorithm>
 
 To <dfn>delete a cookie</dfn> given
-a [=/URL=] |url|,
-[=/scalar value string=] |name|,
-[=/scalar value string=]-or-null |domain|,
-[=/scalar value string=] |path|, and
-[=/boolean=] |partitioned|:
+|url| (a [=/URL=]),
+|name| (a [=/scalar value string=]),
+|domain| (a [=/scalar value string=] or null),
+|path| (a [=/scalar value string=]), and
+|partitioned| (a [=/boolean=]):
 
 1. [=Normalize=] |name|.
 1. Let |value| be the empty string.
@@ -1150,7 +1150,7 @@ a [=/URL=] |url|,
 
 <div algorithm>
 
-To <dfn>process cookie changes</dfn>, run the following steps:
+To <dfn>process cookie changes</dfn>:
 
 1. For every {{Window}} |window|, run the following steps:
     1. Let |url| be |window|'s [=/relevant settings object=]'s [=environment/creation URL=].
@@ -1202,7 +1202,7 @@ A <dfn>cookie change</dfn> is a [=cookie=] and a type (either *changed* or *dele
 
 <div algorithm>
 
-To <dfn>fire a change event</dfn> named |type| with |changes| at |target|, run the following steps:
+To <dfn>fire a change event</dfn> named |type| with |changes| at |target|:
 
 1. Let |event| be the result of [=creating an Event=] using {{CookieChangeEvent}}.
 1. Set |event|'s {{Event/type}} attribute to |type|.
@@ -1216,7 +1216,7 @@ To <dfn>fire a change event</dfn> named |type| with |changes| at |target|, run t
 
 <div algorithm>
 
-To <dfn>prepare lists</dfn> from |changes|, run the following steps:
+To <dfn>prepare lists</dfn> from |changes|:
 
 1. Let |changedList| be « ».
 1. Let |deletedList| be « ».
