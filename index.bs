@@ -2,7 +2,6 @@
 Group: WHATWG
 H1: Cookie Store API
 Shortname: cookiestore
-Text Macro: TWITTER cookiestoreapi
 Text Macro: LATESTRD 2026-04
 Abstract: An asynchronous JavaScript cookies API for documents and service workers.
 Translation: zh-Hans https://htmlspecs.com/cookiestore/
